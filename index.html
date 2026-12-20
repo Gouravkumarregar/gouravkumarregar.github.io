@@ -1,43 +1,196 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aapka Naam</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #222; }
-    h1 { margin-bottom: 0; }
-    section { margin-top: 30px; }
-    a { color: #0066cc; }
-    .btn { display: inline-block; padding: 10px 18px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 6px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APNA NAAM | Portfolio</title>
+<meta name="description" content="APNA NAAM ka personal portfolio, kaam, CV aur contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1330;--bg2:#161c45;--ink:#f2f4ff;--mute:#a6acd6;--a:#5b6cff;--b:#ff7a59;--line:rgba(242,244,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,50%) var(--y,30%),rgba(91,108,255,.22),transparent 60%)}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;animation:float 14s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:var(--a);top:-100px;left:-80px}
+.b2{width:320px;height:320px;background:var(--b);bottom:-80px;right:-60px;animation-delay:-6s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+main,header,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;backdrop-filter:blur(14px);background:rgba(14,19,48,.6);border-bottom:1px solid var(--line)}
+nav .logo{font:800 20px Syne,sans-serif}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+nav ul a{color:var(--mute);transition:color .2s}
+nav ul a:hover{color:var(--ink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 6vw}
+.hero{min-height:100vh;display:flex;align-items:center}
+.hi{color:var(--b);font-weight:700;margin-bottom:10px}
+h1{font:800 clamp(44px,9vw,104px)/1 Syne,sans-serif;letter-spacing:-.03em}
+h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.role{font:600 clamp(20px,3.2vw,32px) Syne,sans-serif;margin:22px 0 14px;color:var(--mute);min-height:1.4em}
+.role b{color:var(--ink);font-weight:600}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--b);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:560px;color:var(--mute)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{padding:14px 28px;border-radius:999px;font-weight:700;border:1px solid var(--line);transition:transform .25s,box-shadow .25s,background .25s}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));border:0;box-shadow:0 10px 30px rgba(91,108,255,.35)}
+.btn:hover{transform:translateY(-4px)}
+.btn.s:hover{background:var(--bg2)}
+section{padding:110px 0}
+h2{font:800 clamp(32px,5vw,52px) Syne,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
+.sub{color:var(--mute);max-width:560px;margin-bottom:44px}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start}
+.stats{display:grid;gap:16px}
+.stat{padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:rgba(22,28,69,.6)}
+.stat strong{font:800 40px Syne,sans-serif;display:block;color:var(--b)}
+.stat small{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips span{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:.25s}
+.chips span:hover{background:var(--a);border-color:var(--a);transform:translateY(-3px)}
+.skill{margin-bottom:22px}
+.skill div{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}
+.bar{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.card{padding:32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--bg2),rgba(22,28,69,.3));transition:transform .15s,border-color .3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--a)}
+.card h3{font:600 23px Syne,sans-serif;margin-bottom:10px}
+.card p{color:var(--mute);font-size:16px}
+.card .tag{display:inline-block;margin-top:18px;font-size:14px;color:var(--b);font-weight:700}
+.tl{border-left:2px solid var(--line);padding-left:30px}
+.tl div{position:relative;margin-bottom:38px}
+.tl div::before{content:"";position:absolute;left:-39px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--b);box-shadow:0 0 0 6px rgba(255,122,89,.2)}
+.tl h3{font:600 21px Syne,sans-serif}
+.tl small{color:var(--b);font-weight:700}
+.tl p{color:var(--mute)}
+.contact{text-align:center}
+.contact .sub{margin-inline:auto}
+.mail{font:800 clamp(24px,5vw,50px) Syne,sans-serif;display:inline-block;border-bottom:3px solid var(--b);padding-bottom:6px;transition:color .25s}
+.mail:hover{color:var(--b)}
+.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+footer{text-align:center;padding:36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}section{padding:80px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1 span{opacity:1;transform:none}.bar i{width:var(--w)!important}}
+</style>
 </head>
 <body>
-  <h1>Aapka Naam</h1>
-  <p>Aap kya karte ho (jaise: Student / Designer / Developer)</p>
+<div id="glow"></div><div class="blob b1"></div><div class="blob b2"></div>
 
-  <section>
-    <h2>Mere Baare Me</h2>
-    <p>Yahan apne baare me sach-sach likho.</p>
-  </section>
+<nav>
+  <a href="#top" class="logo">APNA NAAM</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
 
-  <section>
-    <h2>Mera Kaam</h2>
-    <ul>
-      <li>Kaam / Project 1</li>
-      <li>Kaam / Project 2</li>
-    </ul>
-  </section>
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hi">Hello, main hu</p>
+    <h1 id="name" aria-label="APNA NAAM">APNA NAAM</h1>
+    <p class="role">Main ek <b id="typed"></b><span class="cursor"></span></p>
+    <p class="lead">Yahan apni 1-2 line ki sachi intro likho: aap kya karte ho aur kis cheez me achhe ho.</p>
+    <div class="btns">
+      <a class="btn p" href="#work">Mera kaam dekho</a>
+      <a class="btn s" href="cv.pdf" download>CV download karo</a>
+      <a class="btn s" href="#contact">Contact karo</a>
+    </div>
+  </div>
+</header>
 
-  <section>
-    <h2>CV</h2>
-    <a class="btn" href="cv.pdf" download>CV Download Karo</a>
-  </section>
+<main>
+<section id="about"><div class="wrap about">
+  <div class="rv">
+    <h2>Mere baare me</h2>
+    <p>Yahan apne baare me sach likho: aap kaha se ho, kya padhai ki hai ya kya kaam karte ho, aur aapko kya pasand hai. 3 se 4 line kaafi hain.</p>
+    <div class="chips"><span>Skill 1</span><span>Skill 2</span><span>Skill 3</span><span>Skill 4</span></div>
+  </div>
+  <div class="stats rv">
+    <div class="stat"><strong data-n="0">0</strong><small>Projects (apni asli sankhya daalo)</small></div>
+    <div class="stat"><strong data-n="0">0</strong><small>Saal ka experience (asli daalo)</small></div>
+  </div>
+</div></section>
 
-  <section>
-    <h2>Contact</h2>
-    <p>Email: aapka@email.com</p>
-    <p>Phone: 99999 99999</p>
-  </section>
+<section id="skills"><div class="wrap">
+  <h2 class="rv">Skills</h2>
+  <p class="sub rv">Sirf wahi skills rakho jo aapko sach me aati hain, aur percentage apne andaaze se imandari se likho.</p>
+  <div class="rv">
+    <div class="skill"><div><span>Skill 1</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+    <div class="skill"><div><span>Skill 2</span><span>60%</span></div><div class="bar"><i data-w="60"></i></div></div>
+    <div class="skill"><div><span>Skill 3</span><span>50%</span></div><div class="bar"><i data-w="50"></i></div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2 class="rv">Mera kaam</h2>
+  <p class="sub rv">Jo projects ya kaam aapne khud kiya hai, wahi yahan dikhao.</p>
+  <div class="grid">
+    <article class="card rv"><h3>Project 1</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
+    <article class="card rv"><h3>Project 2</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
+    <article class="card rv"><h3>Project 3</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <h2 class="rv">Meri journey</h2>
+  <p class="sub rv">Padhai aur experience, sabse naya pehle.</p>
+  <div class="tl rv">
+    <div><small>Saal - Saal</small><h3>Degree / Job title</h3><p>College ya company ka naam. Sirf asli details.</p></div>
+    <div><small>Saal - Saal</small><h3>Degree / Job title</h3><p>College ya company ka naam. Sirf asli details.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <h2 class="rv">Chalo baat karte hain</h2>
+  <p class="sub rv">Kaam, collaboration ya naukri ke liye mujhe message karo.</p>
+  <a class="mail rv" href="mailto:aapka@email.com">aapka@email.com</a>
+  <div class="soc rv">
+    <a class="btn s" href="https://linkedin.com/in/aapka-profile">LinkedIn</a>
+    <a class="btn s" href="https://github.com/Gouravkumarregar">GitHub</a>
+    <a class="btn s" href="https://instagram.com/aapka-id">Instagram</a>
+    <a class="btn p" href="cv.pdf" download>CV download</a>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="yr"></span> APNA NAAM. Sabhi adhikar surakshit.</footer>
+
+<script>
+// Name letters animate in
+const nm=document.getElementById('name');const t=nm.textContent;nm.textContent='';
+[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=(i*60)+'ms';s.setAttribute('aria-hidden','true');nm.appendChild(s)});
+
+// Typing roles (apne asli roles likho)
+const roles=['Student','Developer','Designer'];let r=0,c=0,del=false;const el=document.getElementById('typed');
+(function type(){const w=roles[r];el.textContent=w.slice(0,c);
+ if(!del&&c<w.length){c++;setTimeout(type,110)}
+ else if(!del){del=true;setTimeout(type,1400)}
+ else if(c>0){c--;setTimeout(type,55)}
+ else{del=false;r=(r+1)%roles.length;setTimeout(type,300)}})();
+
+// Cursor glow
+addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--x',e.clientX+'px');document.documentElement.style.setProperty('--y',e.clientY+'px')});
+
+// Scroll reveal, skill bars, counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ e.target.classList.add('in');
+ e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+ e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n;let v=0;const step=()=>{v+=Math.max(1,to/40);if(v>=to){n.textContent=to;return}n.textContent=Math.floor(v);requestAnimationFrame(step)};to?step():0});
+ io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+document.querySelectorAll('.bar i').forEach(b=>b.style.setProperty('--w',b.dataset.w+'%'));
+
+// 3D tilt on cards
+document.querySelectorAll('.card').forEach(k=>{
+ k.addEventListener('pointermove',e=>{const b=k.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;k.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
+ k.addEventListener('pointerleave',()=>k.style.transform='')});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
