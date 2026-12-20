@@ -3,102 +3,224 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APNA NAAM | Portfolio</title>
-<meta name="description" content=" APNA NAAM ka personal portfolio, kaam, CV aur contact.">
+<title>Gourav Kumar Regar | Computational Physics &amp; Materials Research</title>
+<meta name="description" content="Academic portfolio of Gourav Kumar Regar — M.Sc. Computational Physics researcher specializing in DFT, Quantum Mechanics, Molecular Dynamics (GROMACS), and Materials Science.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Syne:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1330;--bg2:#161c45;--ink:#f2f4ff;--mute:#a6acd6;--a:#5b6cff;--b:#ff7a59;--line:rgba(242,244,255,.12)}
+:root{
+  --bg:#060918;
+  --bg2:#0d132d;
+  --ink:#eef2ff;
+  --mute:#94a3b8;
+  --a:#38bdf8; /* Quantum Cyan */
+  --b:#818cf8; /* Indigo */
+  --c:#f472b6; /* Energy Accent */
+  --line:rgba(148,163,184,.16);
+  --mono:'JetBrains Mono',monospace;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:400 17px/1.7 Manrope,system-ui,sans-serif;
+  overflow-x:hidden;
+}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--b);outline-offset:3px}
-#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,50%) var(--y,30%),rgba(91,108,255,.22),transparent 60%)}
-.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;animation:float 14s ease-in-out infinite alternate}
-.b1{width:380px;height:380px;background:var(--a);top:-100px;left:-80px}
-.b2{width:320px;height:320px;background:var(--b);bottom:-80px;right:-60px;animation-delay:-6s}
-@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+
+/* Scientific Canvas & Ambient Glow */
+#lattice{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65}
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--x,50%) var(--y,30%),rgba(56,189,248,.14),transparent 60%)}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.22;z-index:0;animation:float 16s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--a);top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:var(--b);bottom:-100px;right:-80px;animation-delay:-7s}
+@keyframes float{to{transform:translate(70px,50px) scale(1.18)}}
+
 main,header,footer{position:relative;z-index:1}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;backdrop-filter:blur(14px);background:rgba(14,19,48,.6);border-bottom:1px solid var(--line)}
-nav .logo{font:800 20px Syne,sans-serif}
-nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+
+/* Navigation */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 6vw;
+  backdrop-filter:blur(16px);
+  background:rgba(6,9,24,.72);
+  border-bottom:1px solid var(--line);
+}
+nav .logo{font:800 19px Syne,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+nav .logo span{font-family:var(--mono);font-size:12px;color:var(--a);padding:3px 8px;border:1px solid rgba(56,189,248,.35);border-radius:6px;background:rgba(56,189,248,.08)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
 nav ul a{color:var(--mute);transition:color .2s}
-nav ul a:hover{color:var(--ink)}
-.wrap{max-width:1050px;margin:0 auto;padding:0 6vw}
-.hero{min-height:100vh;display:flex;align-items:center}
-.hi{color:var(--b);font-weight:700;margin-bottom:10px}
-h1{font:800 clamp(44px,9vw,104px)/1 Syne,sans-serif;letter-spacing:-.03em}
-h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards}
+nav ul a:hover{color:var(--a)}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 6vw}
+
+/* Hero Section */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:70px}
+.eq-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13px;color:var(--a);
+  padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(56,189,248,.3);
+  background:rgba(56,189,248,.07);
+  margin-bottom:20px;
+}
+.eq-badge i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
+
+h1{font:800 clamp(40px,7.5vw,88px)/1.02 Syne,sans-serif;letter-spacing:-.03em}
+h1 span{display:inline-block;opacity:0;transform:translateY(50px) rotate(4deg);animation:pop .75s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
-.role{font:600 clamp(20px,3.2vw,32px) Syne,sans-serif;margin:22px 0 14px;color:var(--mute);min-height:1.4em}
+
+.role{font:600 clamp(18px,2.8vw,28px) Syne,sans-serif;margin:20px 0 14px;color:var(--mute);min-height:1.4em}
 .role b{color:var(--ink);font-weight:600}
-.cursor{display:inline-block;width:3px;height:1em;background:var(--b);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--a);margin-left:5px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.lead{max-width:560px;color:var(--mute)}
+
+.lead{max-width:640px;color:var(--mute);font-size:17px}
+.lead strong{color:var(--ink);font-weight:600}
+
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.btn{padding:14px 28px;border-radius:999px;font-weight:700;border:1px solid var(--line);transition:transform .25s,box-shadow .25s,background .25s}
-.btn.p{background:linear-gradient(120deg,var(--a),var(--b));border:0;box-shadow:0 10px 30px rgba(91,108,255,.35)}
-.btn:hover{transform:translateY(-4px)}
-.btn.s:hover{background:var(--bg2)}
-section{padding:110px 0}
-h2{font:800 clamp(32px,5vw,52px) Syne,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
-.sub{color:var(--mute);max-width:560px;margin-bottom:44px}
-.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.btn{
+  padding:13px 26px;border-radius:999px;font-weight:700;font-size:15px;
+  border:1px solid var(--line);transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn.p{background:linear-gradient(120deg,var(--a),var(--b));color:#060918;border:0;box-shadow:0 10px 30px rgba(56,189,248,.28)}
+.btn:hover{transform:translateY(-3px)}
+.btn.s:hover{background:var(--bg2);border-color:var(--a)}
+
+/* Sections */
+section{padding:105px 0}
+.sec-tag{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--a);margin-bottom:8px;display:block}
+h2{font:800 clamp(30px,4.5vw,46px) Syne,sans-serif;letter-spacing:-.02em;margin-bottom:14px}
+.sub{color:var(--mute);max-width:620px;margin-bottom:44px}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
 .rv.in{opacity:1;transform:none}
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start}
+
+/* About & Stats */
+.about{display:grid;grid-template-columns:1.45fr 1fr;gap:48px;align-items:start}
+.about p{color:var(--mute);margin-bottom:16px}
+.about p strong{color:var(--ink)}
 .stats{display:grid;gap:16px}
-.stat{padding:22px 26px;border:1px solid var(--line);border-radius:18px;background:rgba(22,28,69,.6)}
-.stat strong{font:800 40px Syne,sans-serif;display:block;color:var(--b)}
-.stat small{color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chips span{padding:8px 18px;border:1px solid var(--line);border-radius:999px;font-size:15px;transition:.25s}
-.chips span:hover{background:var(--a);border-color:var(--a);transform:translateY(-3px)}
-.skill{margin-bottom:22px}
-.skill div{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}
-.bar{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
-.card{padding:32px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--bg2),rgba(22,28,69,.3));transition:transform .15s,border-color .3s;transform-style:preserve-3d}
+.stat{
+  padding:22px 26px;border:1px solid var(--line);border-radius:18px;
+  background:rgba(13,19,45,.65);backdrop-filter:blur(10px);
+  transition:border-color .3s,transform .3s;
+}
+.stat:hover{border-color:var(--a);transform:translateY(-3px)}
+.stat strong{font:800 34px Syne,sans-serif;display:block;color:var(--a)}
+.stat small{color:var(--mute);font-size:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{
+  padding:7px 16px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;font-family:var(--mono);color:var(--ink);
+  background:rgba(13,19,45,.5);transition:.25s;
+}
+.chips span:hover{background:rgba(56,189,248,.15);border-color:var(--a);color:var(--a);transform:translateY(-2px)}
+
+/* Skills Grid */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.skill-box{
+  padding:28px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(13,19,45,.85),rgba(6,9,24,.6));
+}
+.skill-box h3{font:700 19px Syne,sans-serif;margin-bottom:20px;color:var(--a);display:flex;align-items:center;gap:8px}
+.skill{margin-bottom:18px}
+.skill:last-child{margin-bottom:0}
+.skill div{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:7px}
+.skill div span:last-child{font-family:var(--mono);color:var(--mute);font-size:13px}
+.bar{height:7px;border-radius:9px;background:rgba(148,163,184,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+/* Research & Projects Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{
+  padding:30px;border-radius:22px;border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(13,19,45,.9),rgba(13,19,45,.35));
+  transition:transform .15s,border-color .3s;transform-style:preserve-3d;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
 .card:hover{border-color:var(--a)}
-.card h3{font:600 23px Syne,sans-serif;margin-bottom:10px}
-.card p{color:var(--mute);font-size:16px}
-.card .tag{display:inline-block;margin-top:18px;font-size:14px;color:var(--b);font-weight:700}
-.tl{border-left:2px solid var(--line);padding-left:30px}
-.tl div{position:relative;margin-bottom:38px}
-.tl div::before{content:"";position:absolute;left:-39px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--b);box-shadow:0 0 0 6px rgba(255,122,89,.2)}
-.tl h3{font:600 21px Syne,sans-serif}
-.tl small{color:var(--b);font-weight:700}
-.tl p{color:var(--mute)}
+.card .meta{font-family:var(--mono);font-size:12px;color:var(--a);margin-bottom:10px;display:block}
+.card h3{font:700 21px Syne,sans-serif;margin-bottom:10px;line-height:1.3}
+.card p{color:var(--mute);font-size:15px}
+.card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.card .tags span{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(56,189,248,.1);color:var(--a);border:1px solid rgba(56,189,248,.2)}
+
+/* Timeline */
+.tl{border-left:2px solid var(--line);padding-left:30px;margin-left:8px}
+.tl div{position:relative;margin-bottom:36px}
+.tl div:last-child{margin-bottom:0}
+.tl div::before{
+  content:"";position:absolute;left:-39px;top:7px;width:14px;height:14px;
+  border-radius:50%;background:var(--a);box-shadow:0 0 0 6px rgba(56,189,248,.18);
+}
+.tl small{font-family:var(--mono);color:var(--a);font-weight:600;font-size:13px}
+.tl h3{font:700 20px Syne,sans-serif;margin:4px 0}
+.tl p{color:var(--mute);font-size:15px}
+
+/* Contact */
 .contact{text-align:center}
 .contact .sub{margin-inline:auto}
-.mail{font:800 clamp(24px,5vw,50px) Syne,sans-serif;display:inline-block;border-bottom:3px solid var(--b);padding-bottom:6px;transition:color .25s}
-.mail:hover{color:var(--b)}
-.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
-footer{text-align:center;padding:36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:760px){nav ul{display:none}.about{grid-template-columns:1fr}section{padding:80px 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,h1 span{opacity:1;transform:none}.bar i{width:var(--w)!important}}
+.mail{
+  font:800 clamp(20px,4vw,42px) Syne,sans-serif;
+  display:inline-block;border-bottom:3px solid var(--a);
+  padding-bottom:6px;transition:color .25s;word-break:break-all;
+}
+.mail:hover{color:var(--a)}
+.soc{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+
+footer{text-align:center;padding:34px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);font-family:var(--mono)}
+
+@media(max-width:760px){
+  nav ul{display:none}
+  .about{grid-template-columns:1fr}
+  section{padding:76px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,h1 span{opacity:1;transform:none}
+  .bar i{width:var(--w)!important}
+}
 </style>
 </head>
 <body>
-<div id="glow"></div><div class="blob b1"></div><div class="blob b2"></div>
+<canvas id="lattice"></canvas>
+<div id="glow"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
 
 <nav>
-  <a href="#top" class="logo">APNA NAAM</a>
-  <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#work">Work</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="#top" class="logo">GOURAV K. REGAR <span>M.Sc. Comp. Physics</span></a>
+  <ul>
+    <li><a href="#about">Research Profile</a></li>
+    <li><a href="#skills">Toolkit</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#journey">Academic Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="hi">Hello, main hu</p>
-    <h1 id="name" aria-label="APNA NAAM">APNA NAAM</h1>
-    <p class="role">Main ek <b id="typed"></b><span class="cursor"></span></p>
-    <p class="lead">Yahan apni 1-2 line ki sachi intro likho: aap kya karte ho aur kis cheez me achhe ho.</p>
+    <div class="eq-badge"><i></i> Ĥψ = Eψ &nbsp;|&nbsp; DFT · MD · QM</div>
+    <h1 id="name" aria-label="Gourav Kumar Regar">Gourav Kumar Regar</h1>
+    <p class="role">Researching in <b id="typed"></b><span class="cursor"></span></p>
+    <p class="lead">
+      M.Sc. (Computational Physics) student at <strong>Central University of Punjab</strong>, specializing in
+      <strong>Density Functional Theory (DFT)</strong>, <strong>Molecular Dynamics (MD)</strong>, and
+      <strong>Quantum Mechanical</strong> simulations for novel materials and biophysical systems.
+    </p>
     <div class="btns">
-      <a class="btn p" href="#work">Mera kaam dekho</a>
-      <a class="btn s" href="cv.pdf" download>CV download karo</a>
-      <a class="btn s" href="#contact">Contact karo</a>
+      <a class="btn p" href="#work">Explore Research &amp; Projects</a>
+      <a class="btn s" href="cv.pdf" download>Download CV (PDF)</a>
+      <a class="btn s" href="#contact">Get in Touch</a>
     </div>
   </div>
 </header>
@@ -106,91 +228,290 @@ footer{text-align:center;padding:36px;color:var(--mute);font-size:14px;border-to
 <main>
 <section id="about"><div class="wrap about">
   <div class="rv">
-    <h2>Mere baare me</h2>
-    <p>Yahan apne baare me sach likho: aap kaha se ho, kya padhai ki hai ya kya kaam karte ho, aur aapko kya pasand hai. 3 se 4 line kaafi hain.</p>
-    <div class="chips"><span>Skill 1</span><span>Skill 2</span><span>Skill 3</span><span>Skill 4</span></div>
+    <span class="sec-tag">// 01. Research Profile</span>
+    <h2>About Me</h2>
+    <p>
+      I am a Computational Physics graduate student with hands-on experience in <strong>first-principles DFT calculations</strong>
+      using <strong>Quantum ESPRESSO</strong> &amp; <strong>Gaussian</strong>, alongside atomistic <strong>Molecular Dynamics (MD)</strong>
+      simulations using <strong>GROMACS</strong> on Linux (Ubuntu) environments.
+    </p>
+    <p>
+      My research interests lie at the intersection of <strong>computational materials science</strong>, <strong>perovskite materials</strong>,
+      <strong>magnetic refrigeration</strong>, <strong>biophysical systems</strong>, and <strong>data-driven materials discovery</strong>
+      using Python and Fortran 95.
+    </p>
+    <div class="chips">
+      <span>Density Functional Theory</span>
+      <span>Molecular Dynamics</span>
+      <span>Perovskite Materials</span>
+      <span>Magnetic Refrigeration</span>
+      <span>BioPhysical Systems</span>
+      <span>Atomistic Simulations</span>
+    </div>
   </div>
   <div class="stats rv">
-    <div class="stat"><strong data-n="0">0</strong><small>Projects (apni asli sankhya daalo)</small></div>
-    <div class="stat"><strong data-n="0">0</strong><small>Saal ka experience (asli daalo)</small></div>
+    <div class="stat">
+      <strong>JNU</strong>
+      <small>Research Intern — School of Physical Sciences, New Delhi</small>
+    </div>
+    <div class="stat">
+      <strong data-n="6">0</strong>
+      <small>Core Scientific &amp; Simulation Packages (QE, GROMACS, Gaussian, VMD, VESTA, Avogadro)</small>
+    </div>
+    <div class="stat">
+      <strong>95.2%</strong>
+      <small>12th PCM (RBSE) · Strong Mathematical &amp; Physical Foundation</small>
+    </div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <h2 class="rv">Skills</h2>
-  <p class="sub rv">Sirf wahi skills rakho jo aapko sach me aati hain, aur percentage apne andaaze se imandari se likho.</p>
-  <div class="rv">
-    <div class="skill"><div><span>Skill 1</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
-    <div class="skill"><div><span>Skill 2</span><span>60%</span></div><div class="bar"><i data-w="60"></i></div></div>
-    <div class="skill"><div><span>Skill 3</span><span>50%</span></div><div class="bar"><i data-w="50"></i></div></div>
+  <span class="sec-tag">// 02. Computational Toolkit</span>
+  <h2 class="rv">Technical &amp; Simulation Stack</h2>
+  <p class="sub rv">Tools and numerical frameworks I use for electronic structure calculations, trajectory analysis, and scientific computing.</p>
+  <div class="skills-grid rv">
+    <div class="skill-box">
+      <h3>Quantum &amp; DFT</h3>
+      <div class="skill"><div><span>Quantum ESPRESSO (DFT)</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+      <div class="skill"><div><span>Gaussian (QM Calculations)</span><span>75%</span></div><div class="bar"><i data-w="75"></i></div></div>
+      <div class="skill"><div><span>Schrödinger / Numerov Solvers</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+    </div>
+    <div class="skill-box">
+      <h3>MD &amp; Visualization</h3>
+      <div class="skill"><div><span>GROMACS (MD Simulations)</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+      <div class="skill"><div><span>VESTA (Crystal Structures)</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div><span>VMD &amp; Avogadro</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+    </div>
+    <div class="skill-box">
+      <h3>Programming &amp; OS</h3>
+      <div class="skill"><div><span>Python (Numerical Methods)</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill"><div><span>Fortran 95 (Scientific Code)</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+      <div class="skill"><div><span>Linux (Ubuntu) / HPC CLI</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+    </div>
   </div>
 </div></section>
 
 <section id="work"><div class="wrap">
-  <h2 class="rv">Mera kaam</h2>
-  <p class="sub rv">Jo projects ya kaam aapne khud kiya hai, wahi yahan dikhao.</p>
+  <span class="sec-tag">// 03. Research &amp; Projects</span>
+  <h2 class="rv">Selected Scientific Work</h2>
+  <p class="sub rv">Theoretical calculations, atomistic simulations, and numerical methods implemented during my research internship and coursework.</p>
   <div class="grid">
-    <article class="card rv"><h3>Project 1</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
-    <article class="card rv"><h3>Project 2</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
-    <article class="card rv"><h3>Project 3</h3><p>Is project me kya kiya, kaise kiya aur result kya raha, sach me likho.</p><a class="tag" href="#">Details dekho</a></article>
+    <article class="card rv">
+      <div>
+        <span class="meta">RESEARCH INTERNSHIP · JNU NEW DELHI</span>
+        <h3>Novel Magnetic Materials for Magnetic Refrigeration</h3>
+        <p>Explored magnetocaloric properties of novel magnetic materials through theoretical calculations and computational simulations at the School of Physical Sciences, JNU.</p>
+      </div>
+      <div class="tags"><span>DFT / Theory</span><span>Magnetic Materials</span><span>R&amp;D</span></div>
+    </article>
+
+    <article class="card rv">
+      <div>
+        <span class="meta">MOLECULAR DYNAMICS · GROMACS</span>
+        <h3>Atomistic MD Simulation Pipeline</h3>
+        <p>Executed molecular dynamics simulations on Linux (Ubuntu) using GROMACS, covering topology setup, solvation, energy minimization, equilibration, and VMD trajectory visualization.</p>
+      </div>
+      <div class="tags"><span>GROMACS</span><span>VMD</span><span>Linux</span></div>
+    </article>
+
+    <article class="card rv">
+      <div>
+        <span class="meta">QUANTUM MECHANICS · NUMERICAL</span>
+        <h3>1D Time-Independent Schrödinger Solver</h3>
+        <p>Solved the 1D time-independent Schrödinger equation using Numerov's method in custom Python and Fortran 95 code to compute bound-state eigenvalues and wavefunctions.</p>
+      </div>
+      <div class="tags"><span>Python</span><span>Fortran 95</span><span>Numerov's Method</span></div>
+    </article>
+
+    <article class="card rv">
+      <div>
+        <span class="meta">COMPUTATIONAL PHYSICS · PYTHON</span>
+        <h3>Monte Carlo Definite Integration</h3>
+        <p>Implemented stochastic Monte Carlo sampling algorithms in Python to estimate multi-dimensional definite integrals and analyze convergence behavior.</p>
+      </div>
+      <div class="tags"><span>Python</span><span>Monte Carlo</span><span>Stochastic</span></div>
+    </article>
   </div>
 </div></section>
 
 <section id="journey"><div class="wrap">
-  <h2 class="rv">Meri journey</h2>
-  <p class="sub rv">Padhai aur experience, sabse naya pehle.</p>
+  <span class="sec-tag">// 04. Academic Journey</span>
+  <h2 class="rv">Education &amp; Experience</h2>
+  <p class="sub rv">Academic milestones and research training in Physics and Computational Science.</p>
   <div class="tl rv">
-    <div><small>Saal - Saal</small><h3>Degree / Job title</h3><p>College ya company ka naam. Sirf asli details.</p></div>
-    <div><small>Saal - Saal</small><h3>Degree / Job title</h3><p>College ya company ka naam. Sirf asli details.</p></div>
+    <div>
+      <small>2025 – 2027 (Expected)</small>
+      <h3>M.Sc. Physics (Computational Physics)</h3>
+      <p>Central University of Punjab (Bathinda) — Focusing on DFT, Molecular Dynamics, and Scientific Computing.</p>
+    </div>
+    <div>
+      <small>Research Intern (1 Month)</small>
+      <h3>School of Physical Sciences, Jawaharlal Nehru University (JNU)</h3>
+      <p>New Delhi — Project: <em>Exploration of novel magnetic materials for magnetic refrigeration: Theoretical calculations and simulations.</em></p>
+    </div>
+    <div>
+      <small>2021 – 2024</small>
+      <h3>B.Sc. (Physics, Chemistry, and Mathematics)</h3>
+      <p>Mohanlal Sukhadia University (MLSU), Udaipur.</p>
+    </div>
+    <div>
+      <small>2020 – 2021</small>
+      <h3>12th Senior Secondary (PCM) — 95.20%</h3>
+      <p>Rajasthan Board of Secondary Education (RBSE).</p>
+    </div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap contact">
-  <h2 class="rv">Chalo baat karte hain</h2>
-  <p class="sub rv">Kaam, collaboration ya naukri ke liye mujhe message karo.</p>
-  <a class="mail rv" href="mailto:aapka@email.com">aapka@email.com</a>
+  <span class="sec-tag">// 05. Collaboration &amp; Opportunities</span>
+  <h2 class="rv">Let's Connect</h2>
+  <p class="sub rv">Actively seeking research collaborations, R&amp;D internships, and PhD/project opportunities in Computational Materials Science, DFT, MD, and BioPhysics.</p>
+  <a class="mail rv" href="mailto:gouravregar64@gmail.com">gouravregar64@gmail.com</a>
   <div class="soc rv">
-    <a class="btn s" href="https://linkedin.com/in/aapka-profile">LinkedIn</a>
-    <a class="btn s" href="https://github.com/Gouravkumarregar">GitHub</a>
-    <a class="btn s" href="https://instagram.com/aapka-id">Instagram</a>
-    <a class="btn p" href="cv.pdf" download>CV download</a>
+    <a class="btn s" href="https://www.linkedin.com/in/gourav-tyagi-59a547278" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn s" href="https://github.com/Gouravkumarregar" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn s" href="tel:+919352648754">+91-9352648754</a>
+    <a class="btn p" href="cv.pdf" download>Download CV</a>
   </div>
 </div></section>
 </main>
 
-<footer>© <span id="yr"></span> APNA NAAM. Sabhi adhikar surakshit.</footer>
+<footer>© <span id="yr"></span> Gourav Kumar Regar · Udaipur, Rajasthan · Built for Computational Physics &amp; R&amp;D</footer>
 
 <script>
-// Name letters animate in
-const nm=document.getElementById('name');const t=nm.textContent;nm.textContent='';
-[...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=(i*60)+'ms';s.setAttribute('aria-hidden','true');nm.appendChild(s)});
+// 1. Interactive Atomic Lattice / MD Trajectory Canvas
+const canvas = document.getElementById('lattice');
+const ctx = canvas.getContext('2d');
+let w, h, nodes = [], mouse = {x: -999, y: -999};
 
-// Typing roles (apne asli roles likho)
-const roles=['Student','Developer','Designer'];let r=0,c=0,del=false;const el=document.getElementById('typed');
-(function type(){const w=roles[r];el.textContent=w.slice(0,c);
- if(!del&&c<w.length){c++;setTimeout(type,110)}
- else if(!del){del=true;setTimeout(type,1400)}
- else if(c>0){c--;setTimeout(type,55)}
- else{del=false;r=(r+1)%roles.length;setTimeout(type,300)}})();
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
 
-// Cursor glow
-addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--x',e.clientX+'px');document.documentElement.style.setProperty('--y',e.clientY+'px')});
+const N = Math.min(65, Math.floor((w * h) / 18000));
+for (let i = 0; i < N; i++) {
+  nodes.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: Math.random() * 2 + 1.5
+  });
+}
 
-// Scroll reveal, skill bars, counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
- e.target.classList.add('in');
- e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
- e.target.querySelectorAll('[data-n]').forEach(n=>{const to=+n.dataset.n;let v=0;const step=()=>{v+=Math.max(1,to/40);if(v>=to){n.textContent=to;return}n.textContent=Math.floor(v);requestAnimationFrame(step)};to?step():0});
- io.unobserve(e.target)}),{threshold:.2});
-document.querySelectorAll('.rv').forEach(x=>io.observe(x));
-document.querySelectorAll('.bar i').forEach(b=>b.style.setProperty('--w',b.dataset.w+'%'));
+window.addEventListener('pointermove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  document.documentElement.style.setProperty('--x', e.clientX + 'px');
+  document.documentElement.style.setProperty('--y', e.clientY + 'px');
+});
 
-// 3D tilt on cards
-document.querySelectorAll('.card').forEach(k=>{
- k.addEventListener('pointermove',e=>{const b=k.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;k.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
- k.addEventListener('pointerleave',()=>k.style.transform='')});
+function drawLattice() {
+  ctx.clearRect(0, 0, w, h);
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    a.x += a.vx;
+    a.y += a.vy;
+    if (a.x < 0 || a.x > w) a.vx *= -1;
+    if (a.y < 0 || a.y > h) a.vy *= -1;
 
-document.getElementById('yr').textContent=new Date().getFullYear();
+    // Subtle cursor repulsion
+    const dxm = a.x - mouse.x, dym = a.y - mouse.y;
+    const dm = Math.hypot(dxm, dym);
+    if (dm < 140 && dm > 0) {
+      a.x += (dxm / dm) * 0.8;
+      a.y += (dym / dm) * 0.8;
+    }
+
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.fill();
+
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 135) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 135) * 0.25})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawLattice);
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) drawLattice();
+
+// 2. Staggered Name Animation
+const nm = document.getElementById('name');
+const t = nm.textContent;
+nm.textContent = '';
+[...t].forEach((c, i) => {
+  const s = document.createElement('span');
+  s.textContent = c === ' ' ? '\u00A0' : c;
+  s.style.animationDelay = (i * 45) + 'ms';
+  s.setAttribute('aria-hidden', 'true');
+  nm.appendChild(s);
+});
+
+// 3. Typing Effect for Scientific Roles
+const roles = [
+  'Density Functional Theory (DFT)',
+  'Molecular Dynamics (GROMACS)',
+  'Quantum Mechanical Simulations',
+  'Computational Materials Science'
+];
+let r = 0, c = 0, del = false;
+const el = document.getElementById('typed');
+(function type() {
+  const w = roles[r];
+  el.textContent = w.slice(0, c);
+  if (!del && c < w.length) { c++; setTimeout(type, 85); }
+  else if (!del) { del = true; setTimeout(type, 1500); }
+  else if (c > 0) { c--; setTimeout(type, 45); }
+  else { del = false; r = (r + 1) % roles.length; setTimeout(type, 300); }
+})();
+
+// 4. Scroll Reveal, Skill Bars & Counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.w + '%');
+  e.target.querySelectorAll('[data-n]').forEach(n => {
+    const to = +n.dataset.n;
+    let v = 0;
+    const step = () => {
+      v += Math.max(1, to / 30);
+      if (v >= to) { n.textContent = to + '+'; return; }
+      n.textContent = Math.floor(v);
+      requestAnimationFrame(step);
+    };
+    if (to) step();
+  });
+  io.unobserve(e.target);
+}), { threshold: 0.15 });
+
+document.querySelectorAll('.rv').forEach(x => io.observe(x));
+document.querySelectorAll('.bar i').forEach(b => b.style.setProperty('--w', b.dataset.w + '%'));
+
+// 5. 3D Tilt on Project Cards
+document.querySelectorAll('.card').forEach(k => {
+  k.addEventListener('pointermove', e => {
+    const b = k.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - 0.5;
+    const y = (e.clientY - b.top) / b.height - 0.5;
+    k.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+  });
+  k.addEventListener('pointerleave', () => k.style.transform = '');
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
